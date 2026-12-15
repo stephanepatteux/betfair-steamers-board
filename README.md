@@ -66,7 +66,7 @@ Open http://127.0.0.1:5056/. Refreshing that page does **not** call the API. Lea
 
 Each request costs one credit. While it runs, the script asks for two event lists and up to six order books every five minutes (`SAMPLE_SECONDS = 300` in `app.py`). Left on all month, that is more than the 50,000 credits on the Starter plan this site's key matches. Run it while you are at the computer, or change `300` to `600`. Do not set it below 300 while you are learning.
 
-The key this site uses matches Starter: 50,000 credits a month and 60 requests a minute. In-play markets are switched on for that key. They are not included on every plan. A 401 means the key is wrong. A 403 on the in-play call means that plan cannot read in-play.
+The key this site uses matches Starter: 50,000 credits a month and 60 requests a minute. In-play markets are switched on for that key. They are not included on every plan. A 401 means the key is wrong, and the script stops so it does not keep spending credits. A 403 on the in-play call means that plan cannot read in-play.
 
 ## What "steamer" means here
 

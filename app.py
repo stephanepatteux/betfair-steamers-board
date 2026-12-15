@@ -260,6 +260,12 @@ def loop():
         with lock:
             try:
                 sample()
+            except RuntimeError as exc:
+                state["notice"] = str(exc)
+                save()
+                # A rejected key must not keep spending credits on the timer.
+                if "401" in str(exc):
+                    return
             except Exception as exc:
                 state["notice"] = str(exc)
                 save()
